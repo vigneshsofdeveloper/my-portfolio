@@ -133,7 +133,11 @@ function Contact() {
                     href={item.link}
                     key={item.title}
                     className="contact-item"
-                    target={item.title === "Email" ? undefined : "_blank"}
+                    target={
+                      item.title === "Email" ?
+                        undefined
+                      : "vignesh.sofdev@gmail.com"
+                    }
                     rel={
                       item.title === "Email" ? undefined : "noopener noreferrer"
                     }
