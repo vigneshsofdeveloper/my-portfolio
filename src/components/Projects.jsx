@@ -29,7 +29,7 @@ function Projects() {
     {
       title: "FoodieGo",
       category: "Java Web Application",
-      number: "03",
+      number: "02",
       description:
         "A food delivery application developed using Java, JSP and MySQL, designed to provide a convenient platform for browsing food and managing food orders.",
       image: "/images/foodiego.png",
