@@ -1,0 +1,470 @@
+
+/* ==============================
+   PROJECTS SECTION
+============================== */
+
+.projects {
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  background: rgba(11, 11, 20, 0.88);
+  padding: 120px 8%;
+  margin: 0;
+}
+
+.projects-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.projects-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 65px;
+}
+
+.projects-heading .section-tag {
+  display: inline-block;
+  color: #91a5b8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.projects-heading .section-title span {
+  color: #8293a8;
+}
+
+.projects-heading .section-subtitle {
+  color: #a1a1b5;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+/* ==============================
+   PROJECT GRID
+============================== */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ==============================
+   PROJECT CARD
+============================== */
+
+.project-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 35, 48, 0.95),
+    rgba(20, 23, 34, 0.97)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(130, 147, 168, 0.55);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* ==============================
+   PROJECT IMAGE
+============================== */
+
+.project-image {
+  position: relative;
+  width: 100%;
+  height: 225px;
+  overflow: hidden;
+  background: #202938;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.055);
+}
+
+/* ==============================
+   IMAGE OVERLAY
+============================== */
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: rgba(11, 15, 23, 0.68);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-overlay a {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e2e8f0;
+  background: #52677e;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.project-overlay a:hover {
+  transform: translateY(-4px);
+  background: #8293a8;
+}
+
+/* ==============================
+   PROJECT NUMBER
+============================== */
+
+.project-index {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 6px 11px;
+  color: #e2e8f0;
+  background: rgba(11, 15, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ==============================
+   PROJECT INFORMATION
+============================== */
+
+.project-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 25px;
+}
+
+.project-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-meta > svg {
+  flex-shrink: 0;
+  color: #8293a8;
+}
+
+.project-category {
+  color: #91a5b8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.project-info h3 {
+  color: #e5e7eb;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.project-description {
+  flex: 1;
+  color: #a1a1b5;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+/* ==============================
+   TECHNOLOGY TAGS
+============================== */
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.project-tech span {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  color: #b8c4d2;
+  background: rgba(130, 147, 168, 0.1);
+  border: 1px solid rgba(130, 147, 168, 0.18);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ==============================
+   PROJECT ACTIONS
+============================== */
+
+.project-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8b5c5;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    gap 0.3s ease,
+    color 0.3s ease;
+}
+
+.project-link:hover {
+  gap: 12px;
+  color: #e2e8f0;
+}
+
+.project-coming-soon {
+  color: #8293a8;
+  cursor: default;
+}
+
+.project-repo-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.project-repo-links a {
+  color: #8293a8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.project-repo-links a:hover {
+  color: #e2e8f0;
+}
+
+/* ==============================
+   LARGE TABLET
+============================== */
+
+@media (max-width: 1100px) {
+  .projects {
+    padding: 100px 6%;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 768px) {
+  .projects {
+    padding: 85px 5%;
+  }
+
+  .projects-heading {
+    margin-bottom: 45px;
+  }
+
+  .projects-grid {
+    gap: 18px;
+  }
+
+  .project-image {
+    height: 190px;
+  }
+
+  .project-info {
+    padding: 21px;
+  }
+
+  .project-info h3 {
+    font-size: 1.25rem;
+  }
+
+  .project-description {
+    font-size: 0.84rem;
+  }
+
+  .project-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .projects {
+    padding: 75px 5%;
+  }
+
+  .projects-heading {
+    margin-bottom: 40px;
+  }
+
+  .projects-heading .section-tag {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: auto;
+    gap: 22px;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+
+  .project-info {
+    padding: 23px;
+  }
+
+  .project-info h3 {
+    font-size: 1.3rem;
+  }
+
+  .project-description {
+    font-size: 0.88rem;
+  }
+
+  /* Always accessible on touch screens */
+
+  .project-overlay {
+    opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(11, 15, 23, 0.65),
+      transparent 65%
+    );
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 15px;
+  }
+
+  .project-overlay a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .project-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 380px) {
+  .projects {
+    padding: 65px 5%;
+  }
+
+  .project-image {
+    height: 190px;
+  }
+
+  .project-info {
+    padding: 19px;
+  }
+
+  .project-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .project-tech span {
+    font-size: 0.68rem;
+  }
+
+  .project-repo-links {
+    gap: 9px;
+  }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-image img,
+  .project-overlay,
+  .project-overlay a,
+  .project-link,
+  .project-repo-links a {
+    transition: none !important;
+  }
+}

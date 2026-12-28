@@ -1,0 +1,90 @@
+
+/* =================================
+   THREE.JS FULL-PAGE BACKGROUND
+================================= */
+
+.three-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: transparent;
+
+  opacity: 0.58;
+
+  transition: opacity 0.3s ease;
+}
+
+/* =================================
+   THREE.JS CANVAS
+================================= */
+
+.three-background canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  background: transparent !important;
+  outline: none;
+}
+
+/* =================================
+   LARGE DESKTOP
+================================= */
+
+@media (min-width: 1440px) {
+  .three-background {
+    opacity: 0.62;
+  }
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 1024px) {
+  .three-background {
+    opacity: 0.52;
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 768px) {
+  .three-background {
+    opacity: 0.42;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .three-background {
+    opacity: 0.32;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .three-background {
+    transition: none;
+    opacity: 0.3;
+  }
+}
