@@ -34,7 +34,7 @@ function Projects() {
         "A food delivery application developed using Java, JSP and MySQL, designed to provide a convenient platform for browsing food and managing food orders.",
       image: "/images/foodiego.png",
       technologies: ["Java", "JSP", "Servlets", "MySQL", "HTML", "CSS"],
-      live: "",
+      live: "https://foodie-aha3.onrender.com/",
       githubLinks: [],
     },
   ];
@@ -168,7 +168,7 @@ function Projects() {
                 {/* PROJECT LINKS */}
 
                 <div className="project-actions">
-                  {project.live ?
+                  {project.live && (
                     <a
                       href={project.live}
                       target="_blank"
@@ -178,10 +178,7 @@ function Projects() {
                       View Live Project
                       <ArrowUpRight size={18} />
                     </a>
-                  : <span className="project-link project-coming-soon">
-                      Project Showcase
-                    </span>
-                  }
+                  )}
 
                   {project.githubLinks.length > 0 && (
                     <div className="project-repo-links">
