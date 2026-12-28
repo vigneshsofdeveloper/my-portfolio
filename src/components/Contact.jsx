@@ -24,8 +24,8 @@ function Contact() {
     {
       icon: Mail,
       title: "Email",
-      value: "your-email@example.com",
-      link: "mailto:your-email@example.com",
+      value: "vignesh.sofdev@gmail.com",
+      link: "mailto:vignesh.sofdev@gmail.com",
     },
     {
       icon: Github,
@@ -67,7 +67,7 @@ function Contact() {
         `Message:\n${form.message.trim()}`,
     );
 
-    const mailtoLink = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+    const mailtoLink = `mailto:vignesh.sofdev@gmail.com?subject=${subject}&body=${body}`;
 
     window.location.href = mailtoLink;
 
@@ -133,11 +133,7 @@ function Contact() {
                     href={item.link}
                     key={item.title}
                     className="contact-item"
-                    target={
-                      item.title === "Email" ?
-                        undefined
-                      : "vignesh.sofdev@gmail.com"
-                    }
+                    target={item.title === "Email" ? undefined : "_blank"}
                     rel={
                       item.title === "Email" ? undefined : "noopener noreferrer"
                     }
