@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
+
 import {
   Mail,
   Github,
@@ -11,6 +13,11 @@ import {
 
 import "./Contact.css";
 
+// EMAILJS CONFIGURATION
+const SERVICE_ID = "service_txena0o";
+const TEMPLATE_ID = "template_fj5lk0b";
+const PUBLIC_KEY = "tAmN45b7XU3CZn2v5";
+
 function Contact() {
   const [form, setForm] = useState({
     name: "",
@@ -19,6 +26,7 @@ function Contact() {
   });
 
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
 
   const contactItems = [
     {
@@ -54,24 +62,44 @@ function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  // SEND EMAIL USING EMAILJS
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const subject = encodeURIComponent(
-      `Portfolio Contact from ${form.name.trim()}`,
-    );
+    if (sending) return;
 
-    const body = encodeURIComponent(
-      `Name: ${form.name.trim()}\n` +
-        `Email: ${form.email.trim()}\n\n` +
-        `Message:\n${form.message.trim()}`,
-    );
+    setSending(true);
+    setStatus("Sending your message...");
 
-    const mailtoLink = `mailto:vignesh.sofdev@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const templateParams = {
+        from_name: form.name.trim(),
+        reply_to: form.email.trim(),
+        message: form.message.trim(),
+      };
 
-    window.location.href = mailtoLink;
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, {
+        publicKey: PUBLIC_KEY,
+      });
 
-    setStatus("Your email application should open with your message prepared.");
+      setStatus(
+        "Your message was sent successfully! Thank you for reaching out.",
+      );
+
+      setForm({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+
+      setStatus(
+        "Unable to send your message. Please try again later or contact me directly by email.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -243,16 +271,17 @@ function Contact() {
             <motion.button
               type="submit"
               className="contact-submit"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.98 }}
+              disabled={sending}
+              whileHover={sending ? undefined : { y: -3 }}
+              whileTap={sending ? undefined : { scale: 0.98 }}
             >
-              <span>Send Message</span>
+              <span>{sending ? "Sending..." : "Send Message"}</span>
+
               <Send size={18} />
             </motion.button>
 
             <p className="form-note" role="status" aria-live="polite">
-              {status ||
-                "Your message will open in your default email application."}
+              {status || "Your message will be sent directly to my inbox."}
             </p>
           </motion.form>
         </div>
